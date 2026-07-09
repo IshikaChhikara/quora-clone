@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= post.title %> | Quora Clone</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+    <%- include('partials/navbar') %>
+
+    <main class="page">
+        <a href="/posts" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to all posts</a>
+
+        <article class="post-card post-card-detail">
+            <h1 class="post-title"><%= post.title %></h1>
+            <p class="post-author"><i class="fa-regular fa-user"></i> @<%= post.username %></p>
+            <p class="post-time"><i class="fa-regular fa-clock"></i> <%= formatDate(post.createdAt) %></p>
+            <p class="post-content post-content-full"><%= post.content %></p>
+
+            <div class="post-actions">
+                <a href="/posts/<%= post.id %>/edit" class="btn btn-edit"><i class="fa-solid fa-pen"></i> Edit</a>
+                <form class="delete-form" method="post" action="/posts/<%= post.id %>?_method=DELETE">
+                    <button type="submit" class="btn btn-delete"><i class="fa-regular fa-trash-can"></i> Delete</button>
+                </form>
+            </div>
+        </article>
+    </main>
+
+    <%- include('partials/footer') %>
+
+    <script src="/script.js"></script>
+</body>
+</html>

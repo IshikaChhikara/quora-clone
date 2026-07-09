@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Posts | Quora Clone</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+    <%- include('partials/navbar') %>
+
+    <div id="toast-flag" data-msg="<%= msg %>" hidden></div>
+
+    <main class="page">
+        <div class="page-header">
+            <h1>All Posts</h1>
+            <p class="page-subtitle">See what people are sharing right now</p>
+        </div>
+
+        <% if (posts.length > 0) { %>
+            <div class="toolbar">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input
+                    type="text"
+                    id="search-input"
+                    class="search-input"
+                    placeholder="Search posts by title or content..."
+                    autocomplete="off"
+                />
+            </div>
+        <% } %>
+
+        <% if (posts.length === 0) { %>
+            <div class="empty-state">
+                <i class="fa-regular fa-comments empty-icon"></i>
+                <h2>No posts yet</h2>
+                <p>Be the first one to share something with the community.</p>
+                <a href="/posts/new" class="btn btn-create">Create your first post</a>
+            </div>
+        <% } else { %>
+            <section class="posts-grid" id="posts-grid">
+                <% for (post of posts) { %>
+                    <article class="post-card" data-title="<%= post.title.toLowerCase() %>" data-content="<%= post.content.toLowerCase() %>">
+                        <h3 class="post-title"><%= post.title %></h3>
+                        <p class="post-author"><i class="fa-regular fa-user"></i> @<%= post.username %></p>
+                        <p class="post-content"><%= post.content %></p>
+                        <p class="post-time"><i class="fa-regular fa-clock"></i> <%= formatDate(post.createdAt) %></p>
+
+                        <div class="post-actions">
+                            <a href="/posts/<%= post.id %>" class="btn btn-view"><i class="fa-regular fa-eye"></i> View</a>
+                            <a href="/posts/<%= post.id %>/edit" class="btn btn-edit"><i class="fa-solid fa-pen"></i> Edit</a>
+                            <form class="delete-form" method="post" action="/posts/<%= post.id %>?_method=DELETE">
+                                <button type="submit" class="btn btn-delete"><i class="fa-regular fa-trash-can"></i> Delete</button>
+                            </form>
+                        </div>
+                    </article>
+                <% } %>
+            </section>
+
+            <p id="no-results" class="empty-state" hidden>
+                No posts match your search on this page.
+            </p>
+
+            <% if (totalPages > 1) { %>
+                <nav class="pagination" aria-label="Post pages">
+                    <a
+                        href="/posts?page=<%= currentPage - 1 %>"
+                        class="btn btn-page <%= currentPage <= 1 ? 'btn-disabled' : '' %>"
+                    ><i class="fa-solid fa-chevron-left"></i> Previous</a>
+
+                    <span class="pagination-info">Page <%= currentPage %> of <%= totalPages %></span>
+
+                    <a
+                        href="/posts?page=<%= currentPage + 1 %>"
+                        class="btn btn-page <%= currentPage >= totalPages ? 'btn-disabled' : '' %>"
+                    >Next <i class="fa-solid fa-chevron-right"></i></a>
+                </nav>
+            <% } %>
+        <% } %>
+    </main>
+
+    <%- include('partials/footer') %>
+
+    <script src="/script.js"></script>
+</body>
+</html>

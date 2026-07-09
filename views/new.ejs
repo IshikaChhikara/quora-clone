@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create New Post | Quora Clone</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+    <%- include('partials/navbar') %>
+
+    <main class="page form-page">
+        <div class="form-card">
+            <h1><i class="fa-regular fa-pen-to-square"></i> Create a New Post</h1>
+            <p class="page-subtitle">Share your thoughts with everyone</p>
+
+            <% if (error) { %>
+                <p class="form-error"><i class="fa-solid fa-circle-exclamation"></i> <%= error %></p>
+            <% } %>
+
+            <form method="post" action="/posts" id="post-form" class="post-form" novalidate>
+                <div class="form-group">
+                    <label for="title">Title</label>
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        placeholder="What's your post about?"
+                        value="<%= old.title %>"
+                        required
+                    />
+                </div>
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="e.g. rahulkumar"
+                        value="<%= old.username %>"
+                    />
+                </div>
+
+                <div class="form-group">
+                    <label for="content">Content</label>
+                    <textarea
+                        id="content"
+                        name="content"
+                        rows="6"
+                        placeholder="Write your post here..."
+                        required
+                    ><%= old.content %></textarea>
+                    <p class="char-counter"><span id="char-count">0</span> characters</p>
+                </div>
+
+                <p class="form-error" id="client-error" hidden></p>
+
+                <button type="submit" class="btn btn-create btn-submit">
+                    <span class="btn-text"><i class="fa-solid fa-paper-plane"></i> Submit Post</span>
+                    <span class="btn-spinner" hidden></span>
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <%- include('partials/footer') %>
+
+    <script src="/script.js"></script>
+</body>
+</html>
