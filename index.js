@@ -51,6 +51,10 @@ function formatDate(date) {
     });
 }
 
+app.get("/", (req, res) => {
+    res.redirect("/posts");
+});
+
 app.get("/posts",(req,res) => {
     // ---- pagination ----
     let page = parseInt(req.query.page) || 1;
